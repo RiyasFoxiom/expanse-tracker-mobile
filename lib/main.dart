@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:test_interview/application/login/login_bloc.dart';
+import 'package:test_interview/application/sign_up/signup_bloc.dart';
 import 'package:test_interview/application/splash/splash_bloc.dart';
 import 'package:test_interview/core/shared_pref.dart';
 import 'package:test_interview/domain/core/di/injectable.dart';
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (ctx) => getIt<SplashBloc>()),
         BlocProvider(create: (ctx) => getIt<LoginBloc>()),
+        BlocProvider(create: (ctx) => getIt<SignupBloc>()),
       ],
       child: MaterialApp(
         title: 'Flutter Demo',

@@ -1,7 +1,10 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:test_interview/core/constant.dart';
+import 'package:test_interview/core/helpers/screen_helper.dart';
+import 'package:test_interview/presentation/login/login_view.dart';
 
 class SharedPref {
   SharedPreferences? sharedPref;
@@ -37,5 +40,14 @@ class SharedPref {
       token = userToken;
     }
     return userToken;
+  }
+
+  Future<void> logout(BuildContext ctx) async {
+    if (sharedPref == null) await init();
+    token = "";
+    await sharedPref?.clear();
+    if (ctx.mounted) {
+      Screen.openAsNewPage(ctx, LoginView());
+    }
   }
 }
